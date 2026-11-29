@@ -1,0 +1,841 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Металлообработка на ЧПУ и реверс-инжиниринг | Изготовление по чертежам и образцам</title>
+    <style>
+        :root {
+            --bg-dark: #14171a;
+            --bg-card: #1e2226;
+            --bg-light: #f4f6f8;
+            --accent: #ff5500;
+            --accent-hover: #e04b00;
+            --text-light: #ffffff;
+            --text-muted: #9aa5b1;
+            --text-dark: #1f2933;
+            --border-color: #2d333b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .header-contacts {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .phone {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            white-space: nowrap;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--text-light);
+            padding: 14px 24px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--text-light);
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 60px 0;
+            background-image: radial-gradient(circle at 80% 20%, #252b31 0%, #14171a 70%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 85, 0, 0.15);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 17px;
+            margin-bottom: 28px;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .hero-feature strong {
+            display: block;
+            font-size: 19px;
+            color: var(--text-light);
+        }
+
+        .hero-feature span {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        /* Quick Form Card */
+        .calc-card {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .calc-card h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .calc-card p {
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .min-order-note {
+            background: rgba(255, 85, 0, 0.12);
+            border-left: 3px solid var(--accent);
+            color: #e2e8f0;
+            font-size: 13px;
+            padding: 8px 12px;
+            margin-bottom: 16px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .file-upload {
+            border: 1px dashed var(--text-muted);
+            padding: 16px;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            word-break: break-word;
+            display: block;
+        }
+
+        .file-upload:hover {
+            border-color: var(--accent);
+            color: var(--text-light);
+        }
+
+        /* Sections */
+        section {
+            padding: 64px 0;
+        }
+
+        .section-title {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            text-align: center;
+            line-height: 1.25;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #52606d;
+            max-width: 720px;
+            margin: 0 auto 40px;
+            font-size: 16px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent);
+        }
+
+        .service-card.featured {
+            background: #fffaf7;
+            border: 1px solid rgba(255, 85, 0, 0.3);
+            border-top: 4px solid var(--accent);
+        }
+
+        .service-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-bottom: 8px;
+        }
+
+        .service-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #52606d;
+            font-size: 15px;
+            margin-bottom: 14px;
+        }
+
+        .service-specs {
+            list-style: none;
+            font-size: 14px;
+            border-top: 1px solid #e4e7eb;
+            padding-top: 14px;
+        }
+
+        .service-specs li {
+            margin-bottom: 6px;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .service-specs li::before {
+            content: "▪";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Equipment Table */
+        .equipment-section {
+            background-color: #ffffff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e4e7eb;
+        }
+
+        th {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Workflow */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step-card {
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 8px;
+        }
+
+        .step-num {
+            font-size: 32px;
+            font-weight: 900;
+            color: rgba(255, 85, 0, 0.25);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        /* Footer & Mobile Sticky Bar */
+        footer {
+            background-color: var(--bg-dark);
+            color: var(--text-muted);
+            padding: 50px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        .footer-grid h4 {
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+
+        .mobile-bottom-bar {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding-bottom: 64px;
+            }
+            .header-contacts .btn-outline {
+                display: none;
+            }
+            .hero {
+                padding: 36px 0;
+            }
+            .hero h1 {
+                font-size: 25px;
+            }
+            .hero p {
+                font-size: 15px;
+            }
+            .hero .btn {
+                width: 100%;
+            }
+            .hero-features {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+                margin-top: 25px;
+                padding-top: 20px;
+            }
+            .hero-feature strong {
+                font-size: 15px;
+            }
+            .hero-feature span {
+                font-size: 11px;
+                line-height: 1.2;
+                display: block;
+            }
+            .calc-card {
+                padding: 20px;
+            }
+            section {
+                padding: 44px 0;
+            }
+            .section-title {
+                font-size: 24px;
+            }
+            .section-subtitle {
+                font-size: 15px;
+                margin-bottom: 28px;
+            }
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            thead {
+                display: none;
+            }
+            tr {
+                background: #f8fafc;
+                border: 1px solid #e4e7eb;
+                border-radius: 8px;
+                margin-bottom: 12px;
+                padding: 14px;
+            }
+            td {
+                border: none;
+                padding: 4px 0;
+                font-size: 14px;
+            }
+            td:nth-child(1) {
+                font-size: 16px;
+                color: var(--text-dark);
+            }
+            td:nth-child(2) {
+                color: var(--accent);
+                font-weight: 700;
+            }
+            .mobile-bottom-bar {
+                display: grid;
+                grid-template-columns: 1fr 1.3fr;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: var(--bg-dark);
+                border-top: 1px solid var(--border-color);
+                z-index: 999;
+                padding: 8px 12px;
+                gap: 10px;
+            }
+            .mobile-bottom-bar a {
+                padding: 12px 10px;
+                font-size: 14px;
+                border-radius: 6px;
+                text-align: center;
+                text-decoration: none;
+                font-weight: 700;
+            }
+            .mob-call {
+                background: #252b31;
+                color: #fff;
+            }
+            .mob-calc {
+                background: var(--accent);
+                color: #fff;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">ООО <span>ТЕХКАБ</span>ИНСТРУМЕНТ</div>
+            <div class="header-contacts">
+                <a href="tel:+7 (937) 515-93-32" class="phone">+7 (937) 515-93-32</a>
+                <a href="#calc" class="btn btn-outline">Отправить чертеж</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="badge">Собственное КБ и станочный парк</div>
+                <h1>Металлообработка на ЧПУ и реверс-инжиниринг деталей</h1>
+                <p>Изготавливаем сложные и закаленные детали по вашим чертежам или по изношенным образцам без документации. Полный цикл: проектирование КД, ЧПУ-обработка, закалка, электроэрозия и шлифовка.</p>
+                <a href="#services" class="btn">Наши возможности</a>
+
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <strong>от 10 000 ₽</strong>
+                        <span>минимальный заказ</span>
+                    </div>
+                    <div class="hero-feature">
+                        <strong>По образцу</strong>
+                        <span>свой отдел КД и 3D</span>
+                    </div>
+                    <div class="hero-feature">
+                        <strong>РФ и СНГ</strong>
+                        <span>отправка ТК за 1–3 дня</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-card" id="calc">
+                <h3>Расчет по чертежу или фото</h3>
+                <p>Нет чертежа? Приложите фото сломанной детали и габариты — наш конструкторский отдел разработает документацию.</p>
+                <div class="min-order-note">
+                    Минимальная сумма заказа — <strong>от 10 000 ₽</strong>. Работаем с юрлицами и ИП.
+                </div>
+                <form id="tg-form">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Ваше имя или организация" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="phone" placeholder="Телефон или Telegram / WhatsApp" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="comment" rows="2" placeholder="Задача, марка стали, количество деталей"></textarea>
+                    </div>
+                    <label class="file-upload">
+                        <input type="file" id="doc-file" style="display: none;" onchange="document.getElementById('file-name').innerText = this.files && this.files[0] ? this.files[0].name : 'Прикрепить чертеж, 3D-модель или фото'">
+                        📎 <span id="file-name">Прикрепить чертеж, 3D-модель или фото</span>
+                    </label>
+                    <button type="submit" id="submit-btn" class="btn" style="width: 100%;">Рассчитать стоимость</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Технологические возможности цеха</h2>
+            <p class="section-subtitle">Закрываем весь маршрут от снятия размеров со сломанного узла до финишной шлифовки закаленной детали без передачи на субподряд.</p>
+
+            <div class="services-grid">
+                <div class="service-card featured">
+                    <div class="service-tag">Без чертежей</div>
+                    <h3>Отдел реверс-инжиниринга</h3>
+                    <p>Воссоздание конструкторской документации и изготовление аналогов импортных комплектующих по изношенному образцу.</p>
+                    <ul class="service-specs">
+                        <li>Точные обмеры, определение марки стали и твердости</li>
+                        <li>Разработка 3D-моделей и рабочих чертежей по ЕСКД</li>
+                        <li>Оперативный запуск партии в собственном цеху</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h3>Токарная обработка с ЧПУ</h3>
+                    <p>Изготовление валов, втулок, фланцев, штуцеров и сложных тел вращения на станках с револьверными головами.</p>
+                    <ul class="service-specs">
+                        <li>Высокая повторяемость на серийных партиях</li>
+                        <li>Доработка на универсальном токарном станке</li>
+                        <li>Нарезание любых видов резьб</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h3>Электроэрозионная резка (ЭЭО)</h3>
+                    <p>Проволочно-вырезная обработка токопроводящих материалов любой твердости, включая закаленные инструментальные стали.</p>
+                    <ul class="service-specs">
+                        <li>Вырезка матриц, пуансонов, фильер и шестерен</li>
+                        <li>Сложные внутренние и наружные контуры</li>
+                        <li>Отсутствие механического воздействия на деталь</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h3>Прошивка отверстий (Супердрель)</h3>
+                    <p>Электроэрозионное сверление глубоких микроотверстий в твердых сплавах и закаленной стали.</p>
+                    <ul class="service-specs">
+                        <li>Стартовые отверстия для проволочной вырезки</li>
+                        <li>Сверление под углом и на криволинейных поверхностях</li>
+                        <li>Извлечение сломанного инструмента (метчиков, сверл)</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h3>Фрезерная обработка с ЧПУ</h3>
+                    <p>Высокоточная обработка корпусных деталей, плит, кронштейнов и элементов оснастки.</p>
+                    <ul class="service-specs">
+                        <li>Рабочее поле стола: 400 × 300 мм</li>
+                        <li>Обработка конструкционных, нержавеющих сталей и цветмета</li>
+                        <li>Сверлильные и резьбонарезные операции</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h3>Термообработка и шлифовка</h3>
+                    <p>Собственные печи закаливания и круглошлифовальный станок для обеспечения заданной твердости и жестких допусков.</p>
+                    <ul class="service-specs">
+                        <li>Объемная закалка и отпуск деталей</li>
+                        <li>Финишная круглая шлифовка валов и втулок</li>
+                        <li>Заготовительный раскрой на ленточных пилах</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="equipment-section">
+        <div class="container">
+            <h2 class="section-title">Наш станочный парк и КБ</h2>
+            <p class="section-subtitle">Собственное оборудование в Саранске — работаем напрямую без посредников. Заказы от 10 000 ₽.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Подразделение / Тип оборудования</th>
+                        <th>Кол-во</th>
+                        <th>Ключевые задачи и параметры</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Отдел реверс-инжиниринга и КД</strong></td>
+                        <td>Штат</td>
+                        <td>Обмеры образцов, 3D-моделирование, подбор сталей, выпуск чертежей</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Токарные станки с ЧПУ (револьверная голова)</strong></td>
+                        <td>2 ед.</td>
+                        <td>Серийная и мелкосерийная токарная обработка, сложные профили</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Проволочно-вырезные электроэрозионные станки</strong></td>
+                        <td>2 ед.</td>
+                        <td>Высокоточная контурная резка каленых деталей, штампов и пресс-форм</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Электроэрозионная супердрель</strong></td>
+                        <td>1 ед.</td>
+                        <td>Прожиг стартовых и глубоких отверстий малого диаметра в твердом металле</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Фрезерный станок с ЧПУ</strong></td>
+                        <td>1 ед.</td>
+                        <td>Рабочее поле 400 × 300 мм. Фрезеровка плит, корпусов, пазов</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Круглошлифовальный станок</strong></td>
+                        <td>1 ед.</td>
+                        <td>Финишная шлифовка валов, осей и втулок после термообработки</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Термические печи для закаливания</strong></td>
+                        <td>Участок</td>
+                        <td>Объемная закалка и отпуск стальных заготовок и готовых деталей</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Универсальный токарный, сверлильные станки и ленточные пилы</strong></td>
+                        <td>Комплекс</td>
+                        <td>Заготовительный раскрой (2 пилы), сверление, зенкование, единичная доработка</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 class="section-title">Как мы работаем с заказчиками</h2>
+            <p class="section-subtitle">Прозрачный процесс от получения документации или сломанной детали до отгрузки партии.</p>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">01</div>
+                    <h4>Чертеж или образец</h4>
+                    <p style="font-size: 14px; color: #52606d; margin-top: 8px;">Присылаете готовые чертежи или отправляете нам изношенную деталь для реверс-инжиниринга.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">02</div>
+                    <h4>КД, расчет и КП</h4>
+                    <p style="font-size: 14px; color: #52606d; margin-top: 8px;">Конструктор и технолог оценивают маршрут (3D, ЧПУ, закалка, эрозия) и фиксируют цену (от 10 000 ₽).</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">03</div>
+                    <h4>Производство</h4>
+                    <p style="font-size: 14px; color: #52606d; margin-top: 8px;">Изготавливаем детали из нашего металла или давальческого сырья с контролем твердости и допусков.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">04</div>
+                    <h4>Отгрузка</h4>
+                    <p style="font-size: 14px; color: #52606d; margin-top: 8px;">Упаковываем детали с консервацией от коррозии. Самовывоз в Саранске или отправка ТК по РФ.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="color: #fff; margin-bottom: 12px;">ООО <span>ТЕХКАБ</span>ИНСТРУМЕНТ</div>
+                    <p style="font-size: 14px;">Производственный цех полного цикла металлообработки и реверс-инжиниринга. Минимальный заказ от 10 000 ₽. Работаем с юрлицами и ИП.</p>
+                </div>
+                <div>
+                    <h4>Контакты отдела заказов</h4>
+                    <p style="font-size: 14px; margin-bottom: 8px;">📍 430006, Республика Мордовия, г. Саранск, ш. Александровское, дом 25, помещение 1</p>
+                    <p style="font-size: 14px; margin-bottom: 8px;">📞 +7 (937) 515-93-32</p>
+                    <p style="font-size: 14px;">✉️ tehkabinstrument@mail.ru</p>
+                </div>
+                <div>
+                    <h4>Режим работы</h4>
+                    <p style="font-size: 14px; margin-bottom: 8px;">Прием заявок: Пн–Пт с 8:00 до 18:00</p>
+                    <p style="font-size: 14px;">Производство: в 2 смены</p>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 Цех металлообработки и реверс-инжиниринга. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Фиксированная панель для смартфонов -->
+    <div class="mobile-bottom-bar">
+        <a href="tel:+7 (937) 515-93-32" class="mob-call">📞 Позвонить</a>
+        <a href="#calc" class="mob-calc">Отправить чертеж</a>
+    </div>
+
+    <!-- Скрипт отправки заявок и файлов в Telegram -->
+    <script>
+        const TOKEN = "ВСТАВЬТЕ_СЮДА_ТОКЕН_БОТА";
+        const CHAT_ID = "ВСТАВЬТЕ_СЮДА_ВАШ_ID";
+
+        document.getElementById('tg-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+            btn.innerText = 'Отправка...';
+
+            const name = this.name.value;
+            const phone = this.phone.value;
+            const comment = this.comment.value || 'Не указано';
+            const fileInput = document.getElementById('doc-file');
+
+            const text = `🛠 <b>Новая заявка с сайта!</b>\n\n` +
+                         `👤 <b>Клиент:</b> ${name}\n` +
+                         `📞 <b>Контакт:</b> ${phone}\n` +
+                         `📝 <b>Детали:</b> ${comment}`;
+
+            try {
+                const msgRes = await fetch(`https://telegram.org{TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: text,
+                        parse_mode: 'HTML'
+                    })
+                });
+
+                if (!msgRes.ok) throw new Error('Ошибка отправки сообщения');
+
+                if (fileInput.files.length > 0) {
+                    const formData = new FormData();
+                    formData.append('chat_id', CHAT_ID);
+                    formData.append('document', fileInput.files[0]);
+                    formData.append('caption', `Файл от: ${name} (${phone})`);
+
+                    const docRes = await fetch(`https://telegram.org{TOKEN}/sendDocument`, {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (!docRes.ok) throw new Error('Ошибка отправки файла');
+                }
+
+                alert('Заявка успешно отправлена! Инженер свяжется с вами в ближайшее время.');
+                this.reset();
+                document.getElementById('file-name').innerText = 'Прикрепить чертеж, 3D-модель или фото';
+            } catch (error) {
+                alert('Ошибка при отправке. Проверьте настройки бота или позвоните нам напрямую.');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Рассчитать стоимость';
+            }
+        });
+    </script>
+
+</body>
+</html>
