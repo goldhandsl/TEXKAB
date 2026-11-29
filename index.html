@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -53,14 +53,13 @@
             z-index: 100;
         }
 
-            .header-inner {
+        .header-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 8px;
         }
-
 
         .logo {
             font-size: 18px;
@@ -410,7 +409,17 @@
             display: none;
         }
 
-               @media (max-width: 640px) {
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
             body {
                 padding-bottom: 64px;
             }
@@ -422,16 +431,6 @@
             }
             .header-contacts {
                 gap: 10px;
-            }
-            .header-contacts .btn-outline {
-                display: none;
-            }
-
-        }
-
-        @media (max-width: 640px) {
-            body {
-                padding-bottom: 64px;
             }
             .header-contacts .btn-outline {
                 display: none;
@@ -541,9 +540,9 @@
 
     <header>
         <div class="container header-inner">
-            <div class="logo">ООО <span>ТЕХКАБ</span>ИНСТРУМЕНТ</div>
+            <div class="logo">МЕТАЛЛ<span>ПРОМ</span> ЧПУ</div>
             <div class="header-contacts">
-                <a href="tel:+7 (937) 515-93-32" class="phone">+7 (937) 515-93-32</a>
+                <a href="tel:+79000000000" class="phone">+7 (900) 000-00-00</a>
                 <a href="#calc" class="btn btn-outline">Отправить чертеж</a>
             </div>
         </div>
@@ -590,7 +589,7 @@
                         <textarea name="comment" rows="2" placeholder="Задача, марка стали, количество деталей"></textarea>
                     </div>
                     <label class="file-upload">
-                        <input type="file" id="doc-file" style="display: none;" onchange="document.getElementById('file-name').innerText = this.files && this.files[0] ? this.files[0].name : 'Прикрепить чертеж, 3D-модель или фото'">
+                        <input type="file" id="doc-file" style="display: none;" onchange="document.getElementById('file-name').innerText = this.files && this.files ? this.files.name : 'Прикрепить чертеж, 3D-модель или фото'">
                         📎 <span id="file-name">Прикрепить чертеж, 3D-модель или фото</span>
                     </label>
                     <button type="submit" id="submit-btn" class="btn" style="width: 100%;">Рассчитать стоимость</button>
@@ -761,14 +760,14 @@
         <div class="container">
             <div class="footer-grid">
                 <div>
-                    <div class="logo" style="color: #fff; margin-bottom: 12px;">ООО <span>ТЕХКАБ</span>ИНСТРУМЕНТ</div>
+                    <div class="logo" style="color: #fff; margin-bottom: 12px;">МЕТАЛЛ<span>ПРОМ</span> ЧПУ</div>
                     <p style="font-size: 14px;">Производственный цех полного цикла металлообработки и реверс-инжиниринга. Минимальный заказ от 10 000 ₽. Работаем с юрлицами и ИП.</p>
                 </div>
                 <div>
                     <h4>Контакты отдела заказов</h4>
-                    <p style="font-size: 14px; margin-bottom: 8px;">📍 430006, Республика Мордовия, г. Саранск, ш. Александровское, дом 25, помещение 1</p>
-                    <p style="font-size: 14px; margin-bottom: 8px;">📞 +7 (937) 515-93-32</p>
-                    <p style="font-size: 14px;">✉️ tehkabinstrument@mail.ru</p>
+                    <p style="font-size: 14px; margin-bottom: 8px;">📍 г. Саранск, Промышленная зона</p>
+                    <p style="font-size: 14px; margin-bottom: 8px;">📞 +7 (900) 000-00-00</p>
+                    <p style="font-size: 14px;">✉️ zakaz@metallprom-saransk.ru</p>
                 </div>
                 <div>
                     <h4>Режим работы</h4>
@@ -784,7 +783,7 @@
 
     <!-- Фиксированная панель для смартфонов -->
     <div class="mobile-bottom-bar">
-        <a href="tel:+7 (937) 515-93-32" class="mob-call">📞 Позвонить</a>
+        <a href="tel:+79000000000" class="mob-call">📞 Позвонить</a>
         <a href="#calc" class="mob-calc">Отправить чертеж</a>
     </div>
 
@@ -825,7 +824,7 @@
                 if (fileInput.files.length > 0) {
                     const formData = new FormData();
                     formData.append('chat_id', CHAT_ID);
-                    formData.append('document', fileInput.files[0]);
+                    formData.append('document', fileInput.files);
                     formData.append('caption', `Файл от: ${name} (${phone})`);
 
                     const docRes = await fetch(`https://telegram.org{TOKEN}/sendDocument`, {
