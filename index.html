@@ -53,12 +53,14 @@
             z-index: 100;
         }
 
-        .header-inner {
+            .header-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
         }
+
 
         .logo {
             font-size: 18px;
@@ -408,14 +410,23 @@
             display: none;
         }
 
-        @media (max-width: 900px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-                gap: 30px;
+               @media (max-width: 640px) {
+            body {
+                padding-bottom: 64px;
             }
-            .steps-grid {
-                grid-template-columns: repeat(2, 1fr);
+            .logo {
+                font-size: 15px;
             }
+            .phone {
+                font-size: 14px;
+            }
+            .header-contacts {
+                gap: 10px;
+            }
+            .header-contacts .btn-outline {
+                display: none;
+            }
+
         }
 
         @media (max-width: 640px) {
